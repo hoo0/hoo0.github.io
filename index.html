@@ -1,31 +1,103 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HOO LAB — 프로그램 모음</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#192332;background:#fafaf7;font:16px/1.62 system-ui,sans-serif;word-break:keep-all;letter-spacing:-.025em}main,header,footer{width:min(1120px,90%);margin:auto}header,footer,.bar,.actions,.filters,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:84px;border-bottom:1px solid #d8dcd9}.brand{font-size:22px;font-weight:950;letter-spacing:-1px}.mark{display:flex;gap:3px;transform:skew(-18deg)}i{width:8px;height:24px;background:#2554ed;border-radius:2px}i:nth-child(2){height:17px;margin-top:7px}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;font-weight:650}button{border:0;background:none;padding:0}header button{font-size:14px}h1{font-size:clamp(38px,5vw,68px);letter-spacing:-.075em;line-height:1.15;margin:0 0 16px}h1 span{color:#2854ed}.intro{padding:64px 0 44px}p{margin:0;color:#556172}.filters{justify-content:start;gap:5px;flex-wrap:wrap}button,a,input{border-radius:10px}.filters button{padding:9px 17px;color:#515d6e;font-size:15px}.filters [aria-pressed=true],.primary{color:white;background:#192332}input{width:240px;font:inherit;background:white;border:1px solid #d8dcd9;padding:11px 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0 54px}article{background:white;border:1px solid #dce0df;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}.art{position:relative;display:grid;place-items:center;background:radial-gradient(#0001 1px,transparent 1px) 0 0/16px 16px,var(--tint)}svg{width:100%;height:220px;transition:transform .3s}article:hover svg{transform:translateY(-4px)}.tag{position:absolute;top:18px;left:18px;background:#ffffffe0;padding:5px 12px;border-radius:30px;font-size:12px;font-weight:750}.copy{padding:24px 28px;display:flex;flex-direction:column;flex:1}h2{font-size:30px;line-height:1.25;margin:0 0 10px;letter-spacing:-.05em}.copy p{margin-bottom:24px;flex:1}.actions{border-top:1px solid #e6e8e9;padding-top:18px;font-size:14px}.primary{padding:11px 17px;text-align:center;display:inline-block}.primary:hover{background:#2554ed}small,footer{color:#637081;font-size:13px}footer{border-top:1px solid #d8dcd9;padding:22px 0 40px}dialog{width:min(480px,92vw);border:0;border-radius:20px;padding:28px;color:inherit}dialog::backdrop{background:#0c142e77}dialog p{margin:16px 0}dialog button{float:right;font-size:24px}code{display:block;overflow-wrap:anywhere;font-size:12px;background:#f1f3f6;padding:12px;margin:12px 0 18px}li{margin:9px 0}ol{padding-left:22px}button:focus-visible,a:focus-visible{outline:3px solid #5278fe} @media(max-width:730px){.grid{grid-template-columns:1fr}.bar{align-items:stretch;flex-direction:column}input{width:100%}.intro{padding:36px 0 26px}.copy{padding:20px}header{height:68px}svg{height:180px}.filters button{padding:8px 12px}.actions{flex-wrap:wrap}.primary{padding:10px 13px}footer{flex-wrap:wrap}}
+
+header{height:auto;min-height:80px;flex-wrap:wrap;padding:14px 0}
+nav{display:flex;align-items:center;gap:20px;margin-left:auto}
+.lang{display:flex;border:1px solid #d8dcd9;border-radius:12px;padding:3px;background:white}
+.lang button{padding:9px 13px;color:#465264;font-size:14px;border-radius:9px}
+.lang button[aria-pressed=true]{background:#2554ed;color:white}
+.actions{flex-wrap:wrap}html:lang(en){word-break:normal;letter-spacing:normal}
+@media(max-width:520px){nav{gap:10px}.brand{font-size:18px;gap:7px}.lang button{padding:9px 8px;font-size:13px}header button{font-size:13px}}
+@media(max-width:405px){nav{display:contents}header{gap:8px}.lang{margin-left:auto}#install{order:3;width:100%;text-align:right;padding:6px 0}.intro{padding-top:24px}}
 </style>
-<header><div class="brand"><span class="mark"><i></i><i></i><i></i></span>HOO LAB</div><button onclick="guide()">설치 안내　↗</button></header>
-<main><div class="intro"><h1>프로그램 모음<span>.</span></h1><p>휴대폰에서 쓰는 앱과 브라우저에서 바로 쓰는 도구를 한곳에 모았습니다.</p></div>
-<div class="bar"><div class="filters" id="filters"></div><input type="search" id="search" aria-label="프로그램 검색" placeholder="이름이나 기능으로 검색"></div>
+<header><div class="brand"><span class="mark"><i></i><i></i><i></i></span>HOO LAB</div>
+<nav><button id="install" onclick="guide()"></button><div class="lang" role="group" aria-label="한국어 / English">
+<button lang="ko" data-lang="ko">한국어</button><button lang="en" data-lang="en">English</button></div></nav></header>
+<main><div class="intro"><h1><b id="headline"></b><span>.</span></h1><p id="intro"></p></div>
+<div class="bar"><div class="filters" id="filters"></div><input type="search" id="search"></div>
 <div class="grid" id="grid" aria-live="polite"></div></main>
-<footer><b>HOO LAB　/　2026</b><button onclick="info('사이트 안내','<p>검색과 필터링은 브라우저 안에서 처리합니다. 이 사이트는 GitHub Pages에서 제공하며 별도의 방문 분석 도구를 사용하지 않습니다.</p>')">사이트 안내 ↗</button></footer>
+<footer><b>HOO LAB　/　2026</b><button id="about" onclick="info(t.about,'<p>'+t.privacy+'</p>')"></button></footer>
 <dialog id="modal" aria-labelledby="title"></dialog>
 <script>
 const drawings={
  shield:'<ellipse cx="160" cy="194" rx="82" ry="9" fill="#61918c" opacity=".19"/><g transform="rotate(-9 160 108)" stroke="#123f41" stroke-width="5" stroke-linejoin="round"><rect x="89" y="52" width="117" height="117" rx="23" fill="#ef6c4a" transform="rotate(-14 160 110)"/><rect x="126" y="42" width="108" height="124" rx="23" fill="#2ba8a2" transform="rotate(19 160 110)"/><path d="M160 25L226 52V98Q226 152 160 187Q94 152 94 98V52Z" fill="#dba621"/><path d="M160 21L226 48V90Q226 144 160 177Q94 144 94 90V48Z" fill="#ffd23f"/><path d="M109 84V58L159 37" fill="none" stroke="#fff2ad" stroke-linecap="round"/><rect x="126" y="85" width="68" height="20" rx="5" fill="#123f41"/></g>',
  files:'<ellipse cx="158" cy="194" rx="96" ry="9" fill="#2e43a0" opacity=".14"/><g stroke="#132c77" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M71 154V59Q71 45 84 45H130L150 64H222Q236 64 236 78V168H84Z" fill="#7296ff"/><g transform="rotate(10 170 90)"><rect x="121" y="26" width="95" height="126" rx="10" fill="white"/><path d="M139 48H197M139 64H177" stroke="#94adff"/></g><path d="M87 179Q75 179 72 165L57 94Q55 83 66 83H218Q228 83 230 96L246 179Z" fill="#3463fa"/><path d="M105 130H177L159 112M177 130L159 148" stroke="white" stroke-width="9" fill="none"/><path d="M236 23V53M221 38H251" stroke="#f17b4c"/></g>'};
 const apk='/programs/AdZero-0.6.apk';
+
 const apps=[
-{name:'AD ZERO',type:'Android',tint:'#d5f4eb',image:'shield',tag:'Android 10 이상',meta:'v0.6 · 테스트 버전',desc:'게임과 앱의 광고 도메인을 차단합니다. 차단할 앱을 고르고 일별 통계를 확인하세요.',details:'로컬 VPN에서 DNS 요청을 필터링합니다. 허용한 요청은 Cloudflare에 암호화해 보냅니다. 이미 내려받은 광고나 영상과 같은 도메인에서 제공되는 광고는 남을 수 있습니다.',file:apk},
-{name:'DirectShare',url:'https://directshare-oxus.onrender.com/',type:'웹',tint:'#e0e8ff',image:'files',tag:'웹 브라우저',meta:'파일 공유 · 서비스 소개',desc:'링크 하나로 두 기기를 연결합니다. 파일을 서버에 저장하지 않고 브라우저 사이에서 전송합니다.',details:'보낼 파일을 선택하고 상대방에게 링크를 전달합니다. 전송이 끝날 때까지 양쪽 브라우저를 열어 두세요. 일부 회사망에서는 직접 연결이 제한될 수 있습니다.'}
+ {name:'AD ZERO',type:'android',tint:'#d5f4eb',image:'shield',file:apk},
+ {name:'DirectShare',type:'web',tint:'#e0e8ff',image:'files',url:'https://directshare-oxus.onrender.com/'}
 ];
+const copy={
+ ko:{
+  title:'프로그램 모음',intro:'휴대폰에서 쓰는 앱과 브라우저에서 바로 쓰는 도구를 한곳에 모았습니다.',
+  filters:{all:'전체',android:'Android',web:'웹'},search:'이름이나 기능으로 검색',empty:'조건에 맞는 프로그램이 없습니다. 검색어나 분류를 바꿔 보세요.',
+  install:'설치 안내',download:'APK 다운로드',open:'서비스 열기',close:'닫기',more:'설치 안내 및 다운로드',
+  guide:'Android 설치 안내',notice:'AD ZERO v0.6은 개인 테스트용 디버그 서명 버전입니다. Android 10 이상에서 사용할 수 있습니다.',
+  steps:['APK 파일을 내려받아 열기 전에 출처를 확인하세요.','설치 후 다른 VPN을 종료하고 차단 시작을 누르세요.','VPN 연결 요청을 확인하세요. 연결 문제가 생기면 차단을 중지하세요.'],
+  size:'45,617 바이트',about:'사이트 안내',privacy:'검색과 필터링은 브라우저 안에서 처리합니다. 선택한 언어는 이 브라우저에 저장합니다. 이 사이트는 GitHub Pages에서 제공하며 별도의 방문 분석 도구를 사용하지 않습니다.',
+  shield:{tag:'Android 10 이상',meta:'v0.6 · 테스트 버전',desc:'게임과 앱의 광고 도메인을 차단합니다. 차단할 앱을 고르고 일별 통계를 확인하세요.',details:'로컬 VPN에서 DNS 요청을 필터링합니다. 허용한 요청은 Cloudflare에 암호화해 보냅니다. 이미 내려받은 광고나 영상과 같은 도메인에서 제공되는 광고는 남을 수 있습니다.'},
+  files:{tag:'웹 브라우저',meta:'파일 공유 · 서비스 소개',desc:'링크 하나로 두 기기를 연결합니다. 파일을 서버에 저장하지 않고 브라우저 사이에서 전송합니다.',details:'보낼 파일을 선택하고 상대방에게 링크를 전달합니다. 전송이 끝날 때까지 양쪽 브라우저를 열어 두세요. 일부 회사망에서는 직접 연결이 제한될 수 있습니다.'}
+ },
+ en:{
+  title:'Apps & tools',intro:'Explore Android apps and tools you can use right in your browser.',
+  filters:{all:'All',android:'Android',web:'Web'},search:'Search by name or feature',empty:'No matches. Try a different search or category.',
+  install:'Install guide',download:'Download APK',open:'Open DirectShare',close:'Close',more:'How to install and download',
+  guide:'Install on Android',notice:'AD ZERO v0.6 is a debug build for testing on Android 10 or later. The app interface is in Korean.',
+  steps:['Download the APK and verify the source before opening it.','Install the app, disconnect any other VPN, then tap 차단 시작 (Start blocking).','Review the VPN connection request. If you lose connectivity, tap 차단 중지 (Stop blocking).'],
+  size:'45,617 bytes',about:'About this site',privacy:'Search and filters run in your browser, which also saves your language preference. This site is hosted on GitHub Pages and uses no additional analytics tools.',
+  shield:{tag:'Android 10+',meta:'v0.6 · Test build',desc:'Block ad domains in games and apps. Choose which apps to filter and review daily stats.',details:'AD ZERO filters DNS requests through a local VPN and sends allowed requests to Cloudflare over an encrypted connection. Ads may still appear if they were downloaded earlier or share a domain with the video.'},
+  files:{tag:'Web browser',meta:'How it works',desc:'Connect two devices with a link. Send files between browsers without storing them on a server.',details:'Choose a file and send the link to the recipient. Keep both browsers open until the transfer finishes. Some workplace networks may block direct connections.'}
+ }
+};
 const $=id=>document.getElementById(id);
-let type='전체';
-function info(title,html){$('modal').innerHTML='<button aria-label="닫기" onclick="this.parentElement.close()">×</button><h2 id="title">'+title+'</h2>'+html;if(!$('modal').open)$('modal').showModal()}
-function guide(){info('Android 설치 안내','<p>AD ZERO v0.6은 개인 테스트용 디버그 서명 버전입니다. Android 10 이상에서 사용할 수 있습니다.</p><ol><li>APK 파일을 내려받아 열고 출처를 확인하세요.</li><li>설치 후 다른 VPN을 종료하고 차단 시작을 누르세요.</li><li>VPN 연결 요청을 확인하세요. 연결 문제가 생기면 차단을 중지하세요.</li></ol><small>SHA-256 · 45,617 바이트</small><code>18bbc5c86cb0292739fc44522acd31d783ce61d5527b33302379c41bc1e9dc96</code><a class="primary" download href="'+apk+'">APK 다운로드 ↓</a>')}
-function detail(i){const a=apps[i];info(a.name,'<small>'+a.meta+'</small><p>'+a.details+'</p>'+(a.file?'<button style="float:none;font-size:15px" class="primary" onclick="guide()">설치 안내 및 다운로드 ↓</button>':'<a class="primary" target="_blank" rel="noopener noreferrer" href="'+a.url+'">서비스 열기 ↗</a>'))}
+let t,type='all';
+function language(){
+ const link=new URL(location.href).searchParams.get('lang');
+ if(['ko','en'].includes(link))return link;
+ try{const saved=localStorage.getItem('hoo.lang');if(['ko','en'].includes(saved))return saved}catch{}
+ return (navigator.languages||[navigator.language]).map(v=>v.toLowerCase().split('-')[0]).find(v=>v==='ko'||v==='en')||'ko';
+}
+function apply(lang,save=false){
+ t=copy[lang];document.documentElement.lang=lang;document.title='HOO LAB — '+t.title;
+ if(save){
+  try{localStorage.setItem('hoo.lang',lang)}catch{}
+  const url=new URL(location.href);url.searchParams.set('lang',lang);
+  try{history.replaceState(null,'',url)}catch{}
+ }
+ for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+ $('headline').textContent=t.title;$('intro').textContent=t.intro;$('install').textContent=t.install+' ↗';$('about').textContent=t.about+' ↗';
+ $('search').placeholder=t.search;$('search').setAttribute('aria-label',t.search);
+ $('filters').replaceChildren();
+ for(const [id,label] of Object.entries(t.filters)){
+  const b=document.createElement('button');b.textContent=label;b.dataset.type=id;b.onclick=()=>{type=id;show()};$('filters').append(b)
+ }
+ show()
+}
+function info(title,html){
+ const modal=$('modal');
+ modal.innerHTML='<button aria-label="'+t.close+'" onclick="this.parentElement.close()">×</button><h2 id="title">'+title+'</h2>'+html;
+ if(!modal.open)modal.showModal();else modal.querySelector('button').focus()
+}
+const download=()=>'<a class="primary" download href="'+apk+'">'+t.download+' ↓</a>';
+const openApp=a=>'<a class="primary" target="_blank" rel="noopener noreferrer" href="'+a.url+'">'+t.open+' ↗</a>';
+function guide(){
+ info(t.guide,'<p>'+t.notice+'</p><ol>'+t.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><small>SHA-256 · '+t.size+'</small><code>18bbc5c86cb0292739fc44522acd31d783ce61d5527b33302379c41bc1e9dc96</code>'+download())
+}
+function detail(i){
+ const a=apps[i],l=t[a.image];
+ info(a.name,'<small>'+l.meta+'</small><p>'+l.details+'</p>'+(a.file?'<button style="float:none;font-size:15px" class="primary" onclick="guide()">'+t.more+' ↓</button>':openApp(a)))
+}
 function show(){
-const query=$('search').value.trim().toLowerCase();
-$('grid').innerHTML=apps.map((a,i)=>type!=='전체'&&a.type!==type||![a.name,a.desc,a.meta,a.tag,a.details].join(' ').toLowerCase().includes(query)?'':`<article><div class="art" style="--tint:${a.tint}"><svg aria-hidden="true" viewBox="0 0 320 220">${drawings[a.image]}</svg><span class="tag">${a.tag}</span></div><div class="copy"><h2>${a.name}</h2><p>${a.desc}</p><div class="actions"><button onclick="detail(${i})">${a.meta} ↗</button>${a.file?'<a class="primary" download href="'+a.file+'">APK 다운로드 ↓</a>':'<a class="primary" target="_blank" rel="noopener noreferrer" href="'+a.url+'">서비스 열기 ↗</a>'}</div></div></article>`).join('')||'<p>조건에 맞는 프로그램이 없습니다. 검색어나 분류를 바꿔 보세요.</p>';
-for(const b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===type)}
-for(const t of ['전체',...new Set(apps.map(a=>a.type))]){let b=document.createElement('button');b.textContent=t;b.onclick=()=>{type=t;show()};$('filters').append(b)}
-$('search').oninput=show;show()
+ const query=$('search').value.trim().toLowerCase();
+ $('grid').innerHTML=apps.map((a,i)=>{
+  const l=t[a.image],keywords=[a.name,...Object.values(copy).flatMap(c=>[c.filters[a.type],...Object.values(c[a.image])])];
+  if((type!=='all'&&a.type!==type)||!keywords.join(' ').toLowerCase().includes(query))return '';
+  return `<article><div class="art" style="--tint:${a.tint}"><svg aria-hidden="true" viewBox="0 0 320 220">${drawings[a.image]}</svg><span class="tag">${l.tag}</span></div><div class="copy"><h2>${a.name}</h2><p>${l.desc}</p><div class="actions"><button onclick="detail(${i})">${l.meta} ↗</button>${a.file?download():openApp(a)}</div></div></article>`
+ }).join('')||'<p>'+t.empty+'</p>';
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.type===type)
+}
+for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>apply(b.dataset.lang,true);
+$('search').oninput=show;apply(language());
 </script></html>
