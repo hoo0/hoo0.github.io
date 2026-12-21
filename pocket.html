@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포켓기록 · HOO LAB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf7;color:#192332;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;letter-spacing:-.02em}
+header,main,footer{width:min(1120px,90%);margin:auto}header,footer,nav,.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:80px;border-bottom:1px solid #d8dcd9}.brand{font-size:22px;font-weight:950;letter-spacing:-1px}.mark{display:flex;gap:3px;transform:skew(-18deg)}i{width:8px;height:24px;background:#2554ed;border-radius:2px}i+i{height:17px;margin-top:7px}
+button,a{font:inherit;color:inherit;cursor:pointer;font-weight:650}button{background:none;border:none;padding:6px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2554ed;outline-offset:3px}
+nav{font-size:14px}button[aria-pressed=true]{color:#214dd8;text-decoration:underline;text-underline-offset:6px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%;padding:54px 0}
+small,.kicker{color:#2854ce;font-weight:750;font-size:13px;letter-spacing:.035em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,6vw,78px);letter-spacing:-.07em;line-height:1.12;margin:18px 0}
+.lead{font-size:clamp(19px,2.2vw,27px);line-height:1.42;font-weight:700;letter-spacing:-.045em}
+.desc{color:#49556a;margin:14px 0 24px;max-width:460px}
+.pill,.guide{display:inline-block;border-radius:100px;padding:11px 20px;text-decoration:none;font-size:15px;font-weight:700}
+.pill{background:#192332;color:white}.guide{color:#204ac7}.requirements{font-size:13px;margin-top:16px;color:#556174}
+.stage{background:#e1e9ff;padding:32px 8%;border-radius:26px;min-width:0}
+.panel{background:#fffdf9;border:2px solid #182131;border-radius:18px;box-shadow:6px 7px #192332;padding:20px;min-height:337px}
+.row{padding-bottom:12px;border-bottom:3px solid #e24a42;font-size:20px;font-weight:850}.row>span{display:flex;align-items:center;gap:9px}
+svg{width:35px;height:35px}#theme{font-size:13px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.chips button{border:1px solid #a1a8b1;border-radius:5px;font-size:13px;padding:6px 12px}.chips button[aria-pressed=true]{background:#192332;color:white;text-decoration:none;border-color:#192332}
+.note{border-top:1px solid #cdd2db;padding:12px 0}.note b{font-size:17px}.note p{font-size:14px;margin:4px 0}.note time{font-size:12px;opacity:.78}.panel.dark{background:#181a20;color:#fafaf7}.dark .chips button[aria-pressed=true]{color:#191b20;background:#fafaf7}.hint{text-align:center;font-size:13px;margin:19px 0 0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:35px 0;border-block:1px solid #d8dcd9}.features h2{font-size:21px;margin:6px 0}.features p,details p,li{color:#435066}
+details{border-bottom:1px solid #d8dcd9;padding:21px 0}summary{font-size:19px;font-weight:750;cursor:pointer}details p,li{margin:10px 0}details p,details h3,details ul,details ol{max-width:780px}h3{margin-top:24px}footer{padding:28px 0 42px;font-size:13px}.en,[lang=en] .ko{display:none}[lang=en] .en{display:inline}
+@media(max-width:760px){.hero,.features{grid-template-columns:1fr;gap:26px;padding:28px 0}.stage{padding:23px 6%}.panel{padding:14px;min-height:310px}.brand{font-size:19px}header{height:66px}nav{gap:9px;font-size:13px}.pill,.guide{padding:10px 12px;font-size:14px}.features{gap:18px}.features h2{margin:3px 0}.row{font-size:18px}.chips button{padding:6px 9px}}
+</style></head><body>
+<header><div class="brand"><span class="mark"><i></i><i></i></span>HOO LAB</div><nav aria-label="Language"><button id="ko" lang="ko">한국어</button><button id="en" lang="en">English</button></nav></header>
+<main><section class="hero"><div>
+<div class="kicker">ANDROID　/　1.0.0 RC3</div>
+<h1><span class="ko">포켓기록</span><span class="en">Pocket</span></h1>
+<p class="lead"><span class="ko">태그로 모으고, 기기에서 요약하세요.</span><span class="en">Organize with tags. Summarize on your phone.</span></p>
+<p class="desc"><span class="ko">메모를 쓰면 날짜가 자동으로 붙습니다. ‘지난주 #운동’처럼 기록을 찾고, 월간 리포트에서 한 달을 돌아보세요.</span><span class="en">Notes are dated automatically. Search in Korean by date and tag, then review your month with links back to each note.</span></p>
+<p class="desc"><strong class="ko">공개 테스트 · 다음 버전은 재설치가 필요할 수 있습니다. 중요한 기록은 암호화 백업을 따로 보관하세요.</strong><strong class="en">Public test · Future updates may require reinstalling. Keep a separate encrypted backup of important notes.</strong></p>
+<button id="apk" class="pill" type="button"><span class="ko">APK 다운로드</span><span class="en">Download APK</span> ↓</button>
+<a href="#guide" class="guide"><span class="ko">설치 안내</span><span class="en">Install guide</span> ↓</a>
+<div role="status" id="progress" style="font-size:14px">205.5 MiB</div><a id="save" hidden download="Pocket-1.0.0-rc3.apk"><span class="ko">검증 완료 · APK 다시 저장</span><span class="en">Verified · Save APK again</span></a>
+<div class="requirements">Android 10+　·　ARM64　·　<span class="ko">한국어</span><span class="en">Korean UI</span></div></div>
+<div class="stage"><div class="panel" id="demo">
+<div class="row"><span><svg aria-hidden="true" viewBox="0 0 108 108"><rect width="108" height="108" rx="25" fill="#141517"/><path fill="#FFFDF7" fill-rule="evenodd" d="M37,27 H71 Q74,27 74,30 V46 H34 V30 Q34,27 37,27 Z"/><path fill="#141517" fill-rule="evenodd" d="M40,34 H57 V37 H40 Z M40,40 H53 V43 H40 Z"/><path fill="#FF544C" fill-rule="evenodd" d="M61,27 H69 V43 L65,40 L61,43 Z"/><path fill="#FFFDF7" fill-rule="evenodd" d="M29,49 H79 V67 Q79,72 74,74 L57,82 Q54,83.5 51,82 L34,74 Q29,72 29,67 Z         M49,53 H53 L52,58 H58 L59,53 H63 L62,58 H67 V62 H61 L60,66 H65 V70 H59 L58,75 H54 L55,70 H49 L48,75 H44 L45,70 H40 V66 H46 L47,62 H42 V58 H48 Z         M51,62 H57 L56,66 H50 Z"/></svg><span class="ko">포켓기록</span><span class="en">Pocket</span></span><button id="theme"></button></div>
+<div class="chips" id="tags"></div><div id="notes" aria-live="polite"></div>
+</div><p class="hint"><span class="ko">태그를 눌러 보세요. 소개용 예시이며 앱에는 들어 있지 않습니다.</span><span class="en">Try a tag. These sample notes are only in this preview.</span></p></div></section>
+<div class="features">
+<section><small>01　/　TAGS</small><h2><span class="ko">하나의 메모, 여러 태그</span><span class="en">One note, many tags</span></h2><p><span class="ko">폴더를 고를 필요 없이 메모에 태그를 자유롭게 붙이고 여러 조건으로 좁혀 보세요.</span><span class="en">Add your own tags and combine them to narrow your search.</span></p></section>
+<section><small>02　/　AI</small><h2><span class="ko">근거를 확인하는 요약</span><span class="en">Go back to the source</span></h2><p><span class="ko">Gemma를 설치하면 기기에서 기록을 요약합니다. 계획과 완료를 혼동할 수 있어 원문을 함께 확인하세요.</span><span class="en">Install Gemma for local summaries. Check the original notes, especially for plans and completed tasks.</span></p></section>
+<section><small>03　/　BACKUP</small><h2><span class="ko">직접 보관하는 백업</span><span class="en">Backups you control</span></h2><p><span class="ko">직접 정한 암호로 백업을 만듭니다. 복원 전에 파일을 검증하고 현재 기록과 건수를 비교할 수 있습니다.</span><span class="en">Protect a backup with your password. Verify it and compare counts before replacing your notes.</span></p></section></div>
+<details id="guide"><summary><span class="ko">설치 전 확인 사항</span><span class="en">Before installing</span></summary>
+<p style="overflow-wrap:anywhere;font-size:14px">APK SHA-256 · <code>1c239ad00cb4894eb9ee2ce46f46d93cb3a17e33e3f1c4c571fccc8f3ed7cd82</code></p>
+<ol class="koList"><li>화면 잠금을 설정한 Android 10 이상 ARM64 기기가 필요합니다. 음성 입력은 Android 12 이상과 기기 내 한국어 인식 지원이 필요합니다.</li><li>APK를 저장한 뒤 다운로드 폴더에서 열어 설치하세요. 기존 테스터는 앱을 삭제하지 말고 먼저 암호화 백업을 만드세요. 복원 시 현재 기록이 교체되며 암호는 재설정할 수 없습니다.</li><li>기본 메모와 검색은 별도 모델 다운로드 없이 사용할 수 있습니다. AI 채팅과 요약은 설정에서 약 2.59GB의 Gemma를 별도로 설치하세요. 다운로드와 복사를 위해 6GB 이상의 여유 공간을 권장합니다.</li></ol>
+<ol class="enList" hidden><li>Use a screen lock on an ARM64 device with Android 10 or later. Voice input needs Android 12+ and on-device Korean recognition.</li><li>Open the saved APK from Downloads to install. Existing testers should keep the app installed and make an encrypted backup. Restoring replaces existing notes. A lost password cannot be reset.</li><li>Notes and search work without an additional download. For chat and summaries, install Gemma separately in Settings. The file is about 2.59 GB. Allow 6 GB of free space for download and import.</li></ol></details>
+<details id="privacy"><summary><span class="ko">개인정보 처리방침</span><span class="en">Privacy notice · Korean</span></summary>
+<p class="enList" hidden>Notes and AI queries are processed on your device. The app has no internet permission. Your browser handles model downloads and a cloud location may sync backups. The full notice below is in Korean.</p>
+<article lang="ko"><p>Android 1.0.0-rc3 · 작성일 2026년 12월 21일</p>
+<p>이 문서는 포켓기록 앱을 사용할 때 어떤 정보가 어디에 저장되고 어떻게 지울 수 있는지 설명합니다. HOO LAB 소개 페이지와 외부 다운로드 사이트는 이 문서의 적용 대상에 포함되지 않습니다.</p>
+<h3>1. 기기에서 처리하는 정보</h3>
+<p>회원가입 없이 사용할 수 있습니다. 이 버전의 앱은 인터넷 권한을 요청하지 않으며 메모와 음성을 운영자 서버로 전송하지 않습니다. 운영자가 메모를 열람하거나 서버에서 복구하는 기능도 없습니다.</p>
+<p>• 기록과 검색을 위해 제목, 본문, 링크, 태그와 연결 관계, 작성·수정 시각, 작성 시간대, 완료 표시, 체크 기록과 임시 저장 내용을 기기에서 처리합니다. 다른 앱에서 포켓기록으로 공유한 텍스트와 제목도 포함됩니다. 직접 저장하기 전에도 임시 저장될 수 있습니다.</p>
+<p>• 의미 검색을 켜면 메모에서 만든 검색용 숫자 데이터와 변경 확인값을 기기에 저장합니다. 선택한 메모, 검색어, 질문과 이전 대화 일부를 기기에서 처리해 관련 메모, 추천, 답변 및 월간 요약을 만듭니다. 생성 결과는 부정확할 수 있습니다.</p>
+<p>• 화면 모드, 목록 보기 방식, 검색 설정은 기기에 저장합니다. 이 버전에는 광고, 이용자 추적 또는 이용 통계 전송용 SDK가 없습니다.</p>
+<h3>2. 권한과 잠금</h3>
+<p>앱 잠금 해제는 Android의 기기 인증 화면을 사용합니다. 앱은 인증 성공 여부를 확인하며 비밀번호나 생체정보 원본을 받지 않습니다. 기록 데이터베이스는 SQLCipher로 암호화하며 Android Keystore로 데이터베이스 키를 보호합니다. 앱은 화면 캡처 제한을 요청하며 앱 화면이 중지되면 다시 잠급니다.</p>
+<p>마이크는 음성 입력을 선택할 때 요청하는 선택 권한입니다. Android 12 이상에서 지원되는 기기 내 한국어 인식 서비스를 사용하며, 앱이 별도 녹음 파일을 저장하거나 온라인 인식으로 전환하지 않습니다. 반영한 텍스트는 메모와 동일하게 처리합니다. 휴대폰 설정의 앱 권한에서 마이크를 거부하거나 철회해도 글로 입력할 수 있습니다.</p>
+<h3>3. 사용자가 선택하는 외부 기능</h3>
+<p>• 설정에서 모델 받기를 누르면 외부 브라우저가 Hugging Face를 엽니다. 브라우저와 해당 사이트는 자체 정책에 따라 IP 주소와 접속 정보 등을 처리할 수 있습니다. 모델을 받기 위해 메모를 보내지 않습니다.</p>
+<p>• Android 파일 선택기로 모델과 백업 파일을 열거나 백업을 저장할 수 있습니다. 클라우드 위치를 선택하면 해당 서비스가 파일과 파일명 등 정보를 동기화할 수 있습니다. 기기에만 보관하려면 로컬 저장 위치를 선택하세요.</p>
+<p>• 검사 결과 복사를 누르면 모델 검사 정보가 시스템 클립보드에 들어갑니다. 키보드, 클립보드, 파일 관리 앱의 데이터 처리는 해당 서비스 설정도 확인하세요.</p>
+<p>운영자는 앱 내 개인 기록을 외부에 제공하거나 처리를 위탁하지 않으며, 별도 서버에 수집해 국외로 이전하지 않습니다.</p>
+<h3>4. 보관과 삭제</h3>
+<p>• 메모는 편집 화면에서 수정하거나 삭제할 수 있습니다. 메모에 붙은 태그 이름은 태그 관리에서 별도로 삭제할 수 있습니다. 작성 중인 초안은 변경 취소로 버릴 수 있습니다. 임시 저장 내용은 앱을 다시 열어도 남을 수 있습니다.</p>
+<p>• 대화는 채팅 화면에서 지우거나 화면을 닫을 수 있습니다. 별도 채팅 이력 데이터베이스를 만들지 않습니다. 메모로 적용한 결과는 직접 수정하거나 삭제하세요.</p>
+<p>• 의미 검색을 끄면 검색용 벡터와 설치된 검색 모델 복사본을 삭제합니다. 앱에 포함된 기본 모델 자산은 유지됩니다. 설정에서 Gemma를 삭제하면 앱 내부 복사본과 관련 모델 캐시가 삭제됩니다. 직접 다운로드한 원본 파일은 별도로 지워야 합니다.</p>
+<p>• Android 설정에서 앱 데이터를 삭제하거나 앱을 제거하면 앱 내부의 기록과 설정을 잃을 수 있습니다. 앱은 Android 자동 백업을 끄고 기기 이전 제외 규칙을 사용합니다. 삭제 전에 필요한 내용을 직접 백업하세요.</p>
+<h3>5. 직접 만든 백업</h3>
+<p>백업에는 메모, 태그, 연결 관계, 체크 기록과 임시 저장 내용이 포함됩니다. 모델, 검색 색인과 화면 설정은 제외합니다. 백업은 사용자가 지정한 암호로 암호화합니다. 암호는 앱에 저장되지 않으며 운영자가 재설정할 수 없습니다. 복원은 기존 기록을 교체합니다. 앱 안에서 메모를 삭제해도 이미 만든 백업과 클라우드 사본은 바뀌지 않으므로 파일 관리자와 해당 서비스에서 별도로 삭제하세요.</p>
+<h3>6. 이용자의 선택과 문의</h3>
+<p>기기에서 직접 열람, 수정, 삭제, 백업 및 권한 철회가 가능합니다. 장애 문의에는 메모 원문, 음성, 백업 파일, 암호나 인증번호를 보내지 마세요. 운영자는 기기 안의 데이터 사본을 보유하지 않습니다.</p>
+<p>• 운영 브랜드 — HOO LAB</p>
+<p>• 시행일 — 2026년 12월 21일</p>
+<p>처리 방식이 변경되면 변경 내용과 시행일을 배포 페이지에 안내할 예정입니다.</p></article></details>
+</main><footer><b>HOO LAB　/　2026</b><a href="#privacy"><span class="ko">개인정보 처리방침</span><span class="en">Privacy</span></a></footer>
+<script>
+const $=s=>document.getElementById(s)
+const data=[
+[['전체','#운동','#여행'],['바닷길 달리기','숙소 앞 산책로에서 20분을 달렸다.'],['제주 일정','금요일 오후에 자전거를 빌리자.']],
+[['All','#Run','#Travel'],['Coastal run','Ran for 20 minutes on the path by the hotel.'],['Jeju plans','Rent a bike on Friday afternoon.']]]
+let lang=new URL(location.href).searchParams.get('lang')==='en'?1:0,filter=0,dark=false
+$('apk').onclick=async()=>{
+ const button=$('apk'),save=$('save'),progress=$('progress')
+ if(!save.hidden){save.click();return}
+ button.disabled=true
+ try{
+  const bytes=new Uint8Array(215458489),size=4194304
+  let next=0,total=0,stop=false
+  const tell=()=>progress.textContent=(lang?'Downloading ':'다운로드 중 ')+Math.floor(100*total/bytes.length)+'%'
+  tell()
+  async function worker(){
+   while(!stop && next*size<bytes.length){
+    const i=next++,offset=i*size
+    for(let attempt=0;attempt<3;attempt++){
+     try{
+      const r=await fetch('pocket-rc3/p'+String(i).padStart(2,'0'),{cache:attempt?'reload':'default',signal:AbortSignal.timeout(90000)})
+      if(!r.ok)throw Error()
+      const chunk=new Uint8Array(await r.arrayBuffer())
+      if(chunk.length!==Math.min(bytes.length-offset,size))throw Error()
+      if(stop)return
+      bytes.set(chunk,offset);total+=chunk.length;tell();break
+     }catch(e){if(attempt===2){stop=true;throw e}}
+    }
+   }
+  }
+  await Promise.all([worker(),worker(),worker()])
+  progress.textContent=lang?'Verifying APK…':'APK 확인 중…'
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
+  if(hash!==document.querySelector('#guide code').textContent)throw Error()
+  save.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}))
+  save.hidden=false
+  progress.textContent=lang?'Verified. If needed, use the link below.':'검증 완료. 저장이 시작되지 않으면 아래 링크를 누르세요.'
+  save.click()
+ }catch(e){progress.textContent=lang?'Download or verification failed. Retry in Chrome.':'다운로드 또는 검증 실패. Chrome에서 다시 시도하세요.'}
+ finally{button.disabled=false}
+}
+function render(){
+ const d=data[lang]
+ document.documentElement.lang=lang?'en':'ko'
+ document.title=(lang?'Pocket':'포켓기록')+' · HOO LAB'
+ document.querySelectorAll('.koList').forEach(n=>n.hidden=!!lang)
+ document.querySelectorAll('.enList').forEach(n=>n.hidden=!lang)
+ ;['ko','en'].forEach((id,i)=>$(id).setAttribute('aria-pressed',lang===i))
+ $('theme').textContent=lang?(dark?'Light':'Dark'):(dark?'라이트':'다크')
+ $('demo').classList.toggle('dark',dark)
+ $('tags').replaceChildren(...d[0].map((s,i)=>{let b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',filter===i);b.onclick=()=>{filter=i;render();$('tags').children[i].focus()};return b}))
+ $('notes').innerHTML=[1,2].filter(i=>!filter||filter===i).map(i=>'<div class="note"><b>'+d[i][0]+'</b><p>'+d[i][1]+'</p><time>12.'+(22-i)+'　'+d[0][i]+'</time></div>').join('')
+}
+$('theme').onclick=()=>{dark=!dark;render()}
+$('ko').onclick=()=>{lang=0;render()}
+$('en').onclick=()=>{lang=1;render()}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>$(a.hash.slice(1)).open=true)
+render()
+if(['#guide','#privacy'].includes(location.hash))$(location.hash.slice(1)).open=true
+</script></body></html>
