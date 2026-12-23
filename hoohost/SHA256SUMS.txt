@@ -1,2 +1,2 @@
-963cf26cf0f58d40ead012f246a6b6aeea764f2cf70f7348da4fcc75b30ff9ad  HooHost-1.0.0.apk
-7d6ede87fa164d6dc10aa3c6928efc538cc54b67691e9c85eb2704d553374996  HooHost-1.0.0-install.zip
+1178ab31c146ecd1a18a7e06d919c3713ca3d158a6196be1a9df76a5a110bb69  HooHost-1.0.1.apk
+c1871a4c5f80130c84d0ed5b633b56beb44b41a8ace163f0bed3bd66ec7efe90  HooHost-1.0.1-install.zip
