@@ -1,0 +1,105 @@
+name: Publish HOO Subtitle 1.0.5
+on:
+  push:
+    branches: [release/hoo-subtitle-1.0.5]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: hoo0/hoo0.github.io
+    steps:
+      - name: Verify installers and release
+        run: |
+          set -euo pipefail
+          cat >parts <<'EOF'
+          macaa 3a627039f9ea75ea8c5b99af5ee9dbe13d476cdd
+          macab 4facee9af26618d8518cada585770bfe7bfa03ee
+          macac 5d7e95b58b9cee57f21c4d1cc658ff78f71a2468
+          macad 7dfb997257da5d325eb6ab80292e3260b1b890c5
+          macae 67d44319baa08d988d60f926401650a562ebeffc
+          macaf 42eec09b722074c2afaf27571ca6f55f35f50011
+          macag 0b9eeb4df8ff67e40f164b6c8bdbc67cad54f98d
+          macah 67b8f62e04d81f42b5d708a8c093850baf089eb4
+          macai 13e8c31728c202dbe1947c65607c31bc44becfd4
+          macaj 9dfc5c1921440ceb8076c2afe2a0b4e99ba42890
+          macak df94ec80ab70565e234ecff826830fb534a6331e
+          macal 7f14d6f45b9039d0feeb67bc2b52baab6b4f5c46
+          macam 229a53dec4a21ff6c2fc126db75594dc153d7398
+          macan 24b56f032492067510c4127a72fa1aaaf8b9a1fb
+          macao 1a5ff5b6a6dee8e83733c61077178195644ced5c
+          macap b124382315c2755affe30be17959a2b419197f0f
+          macaq a4f920ce3edbf032bab0991301e36dcc560706e1
+          macar 0cab18952a30c247cd79d245cc2702091694db4f
+          macas bcd3844f1f390338c245c4f230f81709cded097f
+          macat 0e9222fcedbf015877a70f952f2b793ef894fa20
+          macau 79a6a3e76e17b9986d346ab69fe1268e87772c85
+          macav d6541023b96a7b95474f392525429dbd36f00bf2
+          macaw 278a0edc778a10645763254c3a77b8da3d1447a8
+          macax 04af13705dfcff871ee1fe773e0f80d3717d8399
+          macay 62c57beb572ecf9fcf6cfc98ade4372ce90c3f51
+          macaz aea22e7eed6b8d31c1908c7b30230d1324080023
+          macba 9bb8529ff3daf75878b2c661e8e4c82ae6f15d26
+          macbb 2b0bc8a9117d51d47a2a30d60d983a75d973907f
+          macbc 4a5ca90ca1a6c2b788767cc4a71799eba3a13206
+          winaa 174674924c675b49640fbafcedbb1dceb62c6625
+          winab 27a0335e94b4dff91a9c1177594cde69f0b5ff1f
+          winac 9f0426ef325cc9577143d71f929fd69229000695
+          winad 5f37fb2b438688959c07919607b23e20e16e34b3
+          winae 001bfad8a0231b32683bfbb35aea2aa85dfbcd51
+          winaf 05a616e16d034977e4b9160531e60dec32469bc3
+          winag 6a6beb4a2ed1f221bb62bff550cec3c35330c088
+          winah 9bfe3b51f1e7233506e2473579849930eceb8f08
+          winai e148d16e1245d9a543d1a250b85ca0e918259182
+          winaj 77fe61bfbee831da13fec632f2286f8a54f699fa
+          winak 9e223f7606c674fe7778192e859727756f001511
+          winal c270281f896f9d4f6f2c4c8315a584aaf325746d
+          winam e08300160957ddbe17698bf4c36c45951438b4d9
+          winan c673a8979c7dcca23b065ae1840285e6257625cc
+          winao 69c7c0a70ac802e9c1535088e48274381d5e97cc
+          winap c442065bc6a75dd3b1055412f224dac4f92fc26d
+          winaq 9db307ed1ec3383aaddea0185de29960c60bb2a7
+          winar 0282bbb97baa3d8209d5b8ad122da1f653dc8290
+          winas 1dd72cd2a10f4b05efc603c9c3211f5c3b8dd755
+          winat e461a43ad019d70573bb0a7e73d6520b3234ac6e
+          winau 9c3c0cf6005416549507b988fbb051443bcfca27
+          winav 08de4af985cc4812a4a3430b61ef4d5f04466d6f
+          winaw 5f292f975be0b44723cc0e965341e60a2a14ce9a
+          winax b5f86b1aa7570d8865a4c493186b4e17efb344de
+          winay ffceb3e83efbb8894ab05b28a6ff8c0fac307cb4
+          winaz 698750777058c65df0a53705ac014aa2f0591ea9
+          winba c5aa3eaa666cd5a334e37ae1f6c474465a077c81
+          winbb fd3bcc8d1e017c33f49a578df6bfbd31549af9bb
+          winbc 45d14bfaf884e0a13a3d1c067daed99a2292bc88
+          winbd f12c445b07e33e3f34a5b30bbf908b885d9728df
+          winbe 7493040e8c340fd2dbc0c00eba3df733b5195684
+          winbf 32f2585002e97bef1ddda4637e7ac84b052f8eb0
+          winbg 7bfc9b2cd93012b249f380c88ad539bec3fd63e6
+          winbh f8561e02704471229a90b99c9504de35e9b12c66
+          winbi 97eecbfa2eef50015dd2734067998bb7b43a60b9
+          winbj 280bff5374929d51be43da0f5403dd552abbdb7f
+          winbk 897ac0be01282f458ee30e26ef55c9980413ddb7
+          winbl 793d20d06ab87dde5c195ddb5c3228a8a2f9b4f0
+          EOF
+          while read -r file hash; do
+            curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/$GH_REPO/git/blobs/$hash" -o "$file"
+            test "$(git hash-object "$file")" = "$hash"
+          done <parts
+          m=HOO-Subtitle-1.0.5-macOS-arm64.dmg
+          w=HOO-Subtitle-1.0.5-Windows-x64.exe
+          cat mac?? > "$m"
+          cat win?? > "$w"
+          echo "e071c821acd5b0ed47c4cfb6dfbfefe149b491e5595684a069cd9d74ba7dedb4  $m" > SHA256SUMS
+          echo "257713a0444bab8a888833fbfba027bc3f4fc7f862c44be868ee7adf3d4a157f  $w" >> SHA256SUMS
+          sha256sum -c SHA256SUMS
+          tag=hoo-subtitle-v1.0.5
+          gh release create "$tag" "$m" "$w" SHA256SUMS --target 3ad33d303d08a74b49dff4172a4eb016338e55bb --title 'HOO Subtitle v1.0.5' --notes '자막 생성 → 번역 → 자막 목록 탭이 작업 완료 시 자동으로 전환됩니다. 다크·라이트 테마를 선택하고 자막 목록에서 표시 자막을 저장하세요.
+
+          Generate, Translate and Subtitles tabs advance after successful tasks. Choose a light or dark theme and save displayed captions from the Subtitles tab. macOS Apple Silicon / Windows x64.'
+          for file in "$m" "$w"; do
+            curl -fLsS --retry 5 --retry-all-errors "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$file"
+          done
+          sha256sum -c SHA256SUMS
