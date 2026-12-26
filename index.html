@@ -10,9 +10,12 @@ nav{display:flex;align-items:center;gap:20px;margin-left:auto}
 .actions{flex-wrap:wrap}html:lang(en){word-break:normal;letter-spacing:normal}
 @media(max-width:520px){nav{gap:10px}.brand{font-size:18px;gap:7px}.lang button{padding:9px 8px;font-size:13px}header button{font-size:13px}}
 @media(max-width:405px){nav{display:contents}header{gap:8px}.lang{margin-left:auto}.intro{padding-top:24px}}
+.support-link{color:#24584a;font-size:14px;font-weight:700;text-decoration:none;padding:10px 0;white-space:nowrap}
+.support-link:hover{text-decoration:underline}
+@media(max-width:405px){header nav{display:flex;width:100%;justify-content:space-between}}
 </style>
 <header><div class="brand"><span class="mark"><i></i><i></i><i></i></span>HOO LAB</div>
-<nav><div class="lang" role="group" aria-label="한국어 / English">
+<nav><a id="support" class="support-link" href="https://github.com/hoo0/hoo0.github.io/discussions" target="_blank" rel="noopener">문의 게시판 ↗</a><div class="lang" role="group" aria-label="한국어 / English">
 <button lang="ko" data-lang="ko">한국어</button><button lang="en" data-lang="en">English</button></div></nav></header>
 <main><div class="intro"><h1><b id="headline"></b><span>.</span></h1><p id="intro"></p></div>
 <div class="bar"><div class="filters" id="filters"></div><input type="search" id="search"></div>
@@ -79,6 +82,8 @@ function apply(lang,save=false){
   try{history.replaceState(null,'',url)}catch{}
  }
  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+ $('support').textContent=lang==='ko'?'문의 게시판 ↗':'Support ↗';
+ $('support').title=lang==='ko'?'GitHub 공개 게시판 · 글 작성 시 로그인 필요':'Public GitHub Discussions · Sign in to post';
  $('headline').textContent=t.title;$('intro').textContent=t.intro;$('about').textContent=t.about+' ↗';
  $('search').placeholder=t.search;$('search').setAttribute('aria-label',t.search);
  $('filters').replaceChildren();
